@@ -64,7 +64,6 @@ java -cp target/escapenet.jar escapenet.server.ServerMain
 java -cp target/escapenet.jar escapenet.client.ClientMain localhost Alpha Alice
 ```
 
-> **Mac :** le port 5000 est déjà pris par macOS (Récepteur AirPlay). Le chat utilise donc le port **5050**.
 
 ## Règles du jeu
 
@@ -113,8 +112,6 @@ docker compose up --build        # ports 1099 (RMI), 5050 (chat), 61616 (JMS)
 ./run-client.sh localhost Alpha Alice   # les clients Swing restent sur le Mac
 ```
 
-Image `eclipse-temurin:17-jre-alpine` (≈ 200 Mo). Testée : le serveur conteneurisé répond en RMI, JMS (via JNDI) et TCP,
-pour environ **42 Mo de RAM** au repos. Sur Mac 8 Go, limitez Docker Desktop à 2 Go (ou utilisez OrbStack / Colima).
 
 ## Jouer en réseau (plusieurs ordinateurs)
 
@@ -132,4 +129,4 @@ RMI_HOST=<IP-du-serveur> ./run-server.sh          # sur l'ordinateur serveur
 
 ## Auteurs
 
-Binôme : **[Mohamed Amine AMRI]** (serveur : RMI, JMS, JNDI) et **[Younes BOUAICHA]** (client Swing, chat TCP, Docker) — LSI 3.
+Binôme : **Mohamed Amine AMRI** et **Younes BOUAICHA**  — LSI 3.

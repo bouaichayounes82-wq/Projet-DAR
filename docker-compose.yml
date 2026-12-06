@@ -1,0 +1,12 @@
+services:
+  server:
+    build: .
+    image: escapenet-server
+    container_name: escapenet-server
+    ports:
+      - "1099:1099"     # RMI
+      - "5050:5050"     # chat TCP
+      - "61616:61616"   # broker JMS
+    environment:
+      - RMI_HOST=localhost   # remplacer par l'IP du Mac pour jouer en reseau
+    mem_limit: 400m          # garde de la marge sur un Mac 8 Go

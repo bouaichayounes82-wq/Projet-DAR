@@ -50,23 +50,21 @@ mvn -DskipTests package     # doit finir par BUILD SUCCESS
 
 ## 5. Rouvrir le NOUVEAU projet dans IntelliJ (mise à jour de l'interface)
 
-1. **Fermez le projet** dans IntelliJ : *File > Close Project*.
-2. Dans le Finder, **renommez l'ancien dossier** `escapenet` en `escapenet_ancien` (ou supprimez-le).
-3. Dézippez `EscapeNet_projet.zip` : vous obtenez un nouveau dossier `escapenet`. Placez-le au même endroit (par ex. `Téléchargements`).
-4. Dans IntelliJ : *File > Open…* puis choisissez le **`pom.xml`** du nouveau dossier > *Open as Project* > **Trust Project**.
-5. Attendez le chargement Maven. Si IntelliJ affiche « Maven projects need to be imported », cliquez **Load Maven Project**.
-6. Panneau **Maven** (à droite) > icône **Reload All Maven Projects** (flèches circulaires) : cela télécharge les 2 nouvelles polices (Inter et JetBrains Mono).
-7. **Lifecycle > clean**, puis **Lifecycle > package** : attendez `BUILD SUCCESS`.
-8. Dans le **Terminal** d'IntelliJ :
+1. **Fermez le projet** dans IntelliJ : *File > Close Project*..
+2. Dézippez `EscapeNet_projet.zip` : vous obtenez un nouveau dossier `escapenet`. Placez-le au même endroit (par ex. `Téléchargements`).
+3. Dans IntelliJ : *File > Open…* puis choisissez le **`pom.xml`** du nouveau dossier > *Open as Project* > **Trust Project**.
+4. Attendez le chargement Maven. Si IntelliJ affiche « Maven projects need to be imported », cliquez **Load Maven Project**.
+5. Panneau **Maven** (à droite) > icône **Reload All Maven Projects** (flèches circulaires) : cela télécharge les 2 nouvelles polices (Inter et JetBrains Mono).
+6. **Lifecycle > clean**, puis **Lifecycle > package** : attendez `BUILD SUCCESS`.
+7. Dans le **Terminal** d'IntelliJ :
    ```bash
    chmod +x run-server.sh run-client.sh
    ./run-server.sh
    ```
    puis un nouvel onglet par joueur : `./run-client.sh localhost Alpha Alice` (idem Bob, Chloe).
 
-Si quelque chose se comporte bizarrement : *File > Invalidate Caches… > Invalidate and Restart*, puis refaites l'étape 7.
+Si quelque chose se comporte bizarrement : *File > Invalidate Caches… > Invalidate and Restart*, puis refaites l'étape 6.
 
-> Le port du chat est maintenant **5050** (le 5000 est réservé par macOS) : vous n'avez plus à modifier `Config.java`.
 
 ## 6. Régler la taille de la fenêtre de jeu (optionnel)
 

@@ -1,10 +1,5 @@
 # Guide d'installation (Mac) et configuration d'IntelliJ
-
-> Je n'ai pas accès à votre IntelliJ : voici les étapes exactes à faire vous-mêmes (≈ 10 minutes).
-
 ## 1. Installer les outils (une seule fois)
-
-Ouvrez le **Terminal** (Cmd + Espace, tapez « Terminal »).
 
 ```bash
 # Homebrew (si absent) : https://brew.sh
@@ -14,11 +9,8 @@ java -version                      # doit afficher 17 (ou 8/11/21 : tout JDK >= 
 mvn -v
 ```
 
-Alternative sans Homebrew : télécharger Temurin sur adoptium.net.
 
 ## 2. Récupérer le projet
-
-Soit vous copiez le dossier `escapenet` reçu, soit après dépôt sur GitHub :
 
 ```bash
 git clone https://github.com/<votre-compte>/escapenet.git
@@ -56,13 +48,7 @@ mvn -DskipTests package     # doit finir par BUILD SUCCESS
 | Pas d'internet | Normal : la salle finale utilise une question locale |
 | Mac lent | Fermez Chrome ; chaque client n'utilise que `-Xmx128m` |
 
-## 5. Mémoire (Mac 8 Go)
-
-Le serveur est limité à 256 Mo (`-Xmx256m`) et chaque client à 128 Mo. Aucun GPU n'est utilisé.
-
-## 6. Rouvrir le NOUVEAU projet dans IntelliJ (mise à jour de l'interface)
-
-Vous avez déjà l'ancienne version ouverte ? Voici la méthode la plus sûre :
+## 5. Rouvrir le NOUVEAU projet dans IntelliJ (mise à jour de l'interface)
 
 1. **Fermez le projet** dans IntelliJ : *File > Close Project*.
 2. Dans le Finder, **renommez l'ancien dossier** `escapenet` en `escapenet_ancien` (ou supprimez-le).
@@ -82,7 +68,7 @@ Si quelque chose se comporte bizarrement : *File > Invalidate Caches… > Invali
 
 > Le port du chat est maintenant **5050** (le 5000 est réservé par macOS) : vous n'avez plus à modifier `Config.java`.
 
-## 7. Régler la taille de la fenêtre de jeu (optionnel)
+## 6. Régler la taille de la fenêtre de jeu (optionnel)
 
 La fenêtre s'adapte à l'écran. Pour forcer une taille (démo, vidéo) : `-Descapenet.winW=1344 -Descapenet.winH=720`
 (ajoutez ces options dans *VM options* d'une configuration IntelliJ, ou après `java` en ligne de commande).
